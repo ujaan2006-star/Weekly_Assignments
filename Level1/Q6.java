@@ -1,20 +1,22 @@
-package Week3_4.Level1;
+package Week7_8.Level1;
 
 import java.util.Scanner;
 
 public class Q6 {
-    public static void main()
-    {
-        try(Scanner sc=new Scanner(System.in))
-        {
-            System.out.print("Enter a number : ");
-            float number=sc.nextFloat();
-            if(number>0)
-                System.out.println("Positive");
-            else if(number<0)
-                System.out.println("Negative");
-            else
-                System.out.println("Zero");
+    public static int findSum(int n) {
+        int sum = 0;
+        for (int i = 1; i <= n; i++) {
+            sum += i;
         }
+        return sum;
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter n: ");
+        int n = sc.nextInt();
+        int result = findSum(n);
+        System.out.println("Sum of first " + n + " natural numbers = " + result);
+        sc.close();
     }
 }

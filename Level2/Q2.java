@@ -1,26 +1,35 @@
-package Week3_4.Level2;
+package Week7_8.Level2;
 
 import java.util.Scanner;
 
 public class Q2 {
-    public static void main(String[] args)
-    {
-        try(Scanner sc=new Scanner(System.in))
-        {
-            double bonus,salary; int year;
-            System.out.print("Enter Salary : ");
-            salary=sc.nextDouble();
-            System.out.print("Enter year if service : ");
-            year=sc.nextInt();
-            if(year>5)
-            {
-                bonus=salary*0.05;
-                System.out.println("Bonus Amount : "+bonus);
-                System.out.println("Total Salary : "+(salary+bonus));
-            }
-            else
-                System.out.println("No Bonus !");
+    public static int recursiveSum(int n) {
+        if (n == 1)
+            return 1;
+        return n + recursiveSum(n - 1);
+    }
+
+    public static int formulaSum(int n) {
+        return (n * (n + 1)) / 2;
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter a natural number: ");
+        int n = sc.nextInt();
+        if (n <= 0) {
+            System.out.println("Not a natural number");
+            return;
         }
+        int sum1 = recursiveSum(n);
+        int sum2 = formulaSum(n);
+        System.out.println("Recursive Sum = " + sum1);
+        System.out.println("Formula Sum = " + sum2);
+        if (sum1 == sum2) {
+            System.out.println("Both results are correct and equal");
+        } else {
+            System.out.println("Results are different");
+        }
+        sc.close();
     }
 }
-
