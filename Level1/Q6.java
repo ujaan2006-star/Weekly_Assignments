@@ -1,20 +1,31 @@
-package Week3_4.Level1;
+package Week9_10.Level1;
 
 import java.util.Scanner;
 
 public class Q6 {
-    public static void main()
-    {
-        try(Scanner sc=new Scanner(System.in))
-        {
-            System.out.print("Enter a number : ");
-            float number=sc.nextFloat();
-            if(number>0)
-                System.out.println("Positive");
-            else if(number<0)
-                System.out.println("Negative");
-            else
-                System.out.println("Zero");
+    public static void generateException(String str) {
+        System.out.println("Generating Exception...");
+        System.out.println(str.substring(5, 2));
+    }
+
+    public static void handleException(String str) {
+        try {
+            System.out.println("Handling Exception...");
+            System.out.println(str.substring(5, 2)); // invalid
         }
+        catch (IllegalArgumentException e) {
+            System.out.println("IllegalArgumentException caught: " + e);
+        }
+        catch (RuntimeException e) {
+            System.out.println("RuntimeException caught: " + e);
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter a string: ");
+        String str = sc.next();
+        handleException(str);
+        sc.close();
     }
 }
